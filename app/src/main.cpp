@@ -29,6 +29,18 @@ namespace backward {
 ELOG_DECLARE_LOGGING_CATEGORY(cEngineWindowing, "engine.windowing.glfw")
 
 class GlfwWindow : public Window {
+    glm::dvec2 m_cursor_pos;
+    static std::atomic_bool m_window_is_hovered;
+    std::mutex m_hovered_mutex;
+    bool m_window_is_hovered_this_frame = false;
+
+    static void window_enter_cb(GLFWwindow* window, int entered) {
+        if (entered == GLFW_TRUE) {
+            m_window_is_hovered = true;
+        } else if (entered == GLFW_FALSE) {
+            m_window_is_hovered = false;
+        }
+    }
 
     public:
         ENGINE_PFNGLGETPROCADDRESS* getProcAdress() override {
@@ -58,6 +70,11 @@ class GlfwWindow : public Window {
             // - When io.WantCaptureKeyboard is true, do not dispatch keyboard input data to your main application, or clear/overwrite your copy of the keyboard data.
             // Generally you may always pass all inputs to dear imgui, and hide them from your application based on those two flags.
             glfwPollEvents();
+            double curX, curY;
+            glfwGetCursorPos(m_window, &curX, &curY);
+            m_cursor_pos = glm::dvec2(curX, curY);
+            m_window_is_hovered_this_frame = m_window_is_hovered.load(std::memory_order::relaxed);
+
             if (glfwGetWindowAttrib(m_window, GLFW_ICONIFIED) != 0)
             {
                 ImGui_ImplGlfw_Sleep(10);
@@ -112,15 +129,28 @@ class GlfwWindow : public Window {
                 exit(EXIT_FAILURE);
             }
 
+            glfwSetCursorEnterCallback(m_window, window_enter_cb);
             ImGui_ImplGlfw_InitForOpenGL(m_window, true);
-
-            glViewport(0, 0, m_width, m_height);
         }
 
-
+        glm::dvec2 mouse_position() const override {
+            return m_cursor_pos;
         }
+
+        bool was_hovered_this_frame() const override {
+            return m_window_is_hovered_this_frame;
+        }
+
+        bool is_hovered() override {
+            return m_window_is_hovered.load(std::memory_order::relaxed);
+        }
+
+    private:
+
         GLFWwindow* m_window;
 };
+
+std::atomic_bool GlfwWindow::m_window_is_hovered;
 
 // GLFWwindow* setup_window() {
 //     if (!glfwInit()) {

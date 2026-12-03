@@ -37,6 +37,10 @@ class Window {
         virtual void update() = 0;
         virtual float deltatime() = 0;
 
+        virtual glm::dvec2 mouse_position() const = 0;
+        virtual bool was_hovered_this_frame() const = 0;
+        virtual bool is_hovered() = 0;
+
         virtual ENGINE_PFNGLGETPROCADDRESS* getProcAdress() = 0;
 
     protected:
