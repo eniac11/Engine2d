@@ -196,6 +196,12 @@ void MyApp::setup() {
     texture2->set_parameter(TextureParameters::MAG_FILTER, GL_NEAREST);
     texture2->set_parameter(TextureParameters::MIN_FILTER, GL_NEAREST);
 
+    vfspp::IFilePtr set1_texture_file = m_virtualFileSystem->OpenFile("/data/set_1.ktx2", vfspp::IFile::FileMode::Read);
+    set1 = m_graphics_backend->create_texture_from_file(set1_texture_file);
+    set1_texture_file->Close();
+    set1->set_parameter(TextureParameters::MAG_FILTER, GL_NEAREST);
+    set1->set_parameter(TextureParameters::MIN_FILTER, GL_NEAREST);
+
     auto f = m_virtualFileSystem->OpenFile("/data/tilemap", vfspp::IFile::FileMode::Read);
     std::vector<uint8_t> text(f->Size());
     f->Read(text);

@@ -32,6 +32,7 @@ class MyApp : public WindowedApp {
         OrthographicCamera camera;
         std::shared_ptr<ShaderProgram> program2;
         std::shared_ptr<Texture> texture2;
+        std::shared_ptr<Texture> set1;
         std::shared_ptr<Buffer> tileid_buffer1;
         std::shared_ptr<Buffer> tileid_buffer2;
         std::weak_ptr<VertexArray::BufferHandle> tileid_buffer1_handle;
