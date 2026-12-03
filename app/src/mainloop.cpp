@@ -259,11 +259,34 @@ void MyApp::setup() {
         }
     }
 
+    std::vector<std::array<std::uint32_t, 16*16*4>> data_chu2;
+    {
+
+
+        for (auto const& row : tiledata_chu2) {
+            size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
+
+            for (auto const& col : row) {
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+            }
+            data_chu2.push_back(tile);
+
+        }
+    }
 
     // std::println(elogInfo(), "data0 size: {}", data[0].size());
     // std::println(elogInfo(), "data0: {}", data[0]);
 
     layer1->set_tileid_for_chunk({0,0},data[0], {});
+    layer1->set_tileid_for_chunk({1,0},data_chu2[0], {});
     // std::println(elogInfo(), "data1 size: {}", data[1].size());
 
     // std::println(elogInfo(), "data1: {}", data[1]);
@@ -290,10 +313,33 @@ void MyApp::setup() {
 
         }
     }
+    std::vector<std::array<std::uint32_t, 16*16*4>> custom_floor_data_chu2;
+    {
+
+        for (auto const& row : custom_floor_chu2) {
+            size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
+
+
+            for (auto const& col : row) {
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+            }
+            custom_floor_data_chu2.push_back(tile);
+
+        }
+    }
     layer2 = new TilemapLayer(m_graphics_backend.get(), 16, 16, 2);
     // std::println(elogInfo(), "floor_data size: {}", custom_floor_data[0].size());
     // std::println(elogInfo(), "floor_data: {}", custom_floor_data[0]);
     layer2->set_tileid_for_chunk({0,0}, custom_floor_data[0], {});
+    layer2->set_tileid_for_chunk({1,0}, custom_floor_data_chu2[0], {});
     layer2->finalise(m_graphics_backend.get());
     std::vector<std::array<std::uint32_t, 16*16*4>> collisions_data;
     {
@@ -316,6 +362,27 @@ void MyApp::setup() {
 
 
         }
+    }
+    std::vector<std::array<std::uint32_t, 16*16*4>> collisions_data_chu2;
+    {
+
+        for (auto const& row : collisions_chu2) {
+            size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
+
+
+            for (auto const& col : row) {
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+            }
+            collisions_data_chu2.push_back(tile);
+        }
         // std::swap(collisions_data.front(), collisions_data.back());
         // std::array<std::uint32_t, 16*16*4> tile2 = collisions_data.back();
         // collisions_data.pop_back();
@@ -325,6 +392,7 @@ void MyApp::setup() {
     // std::println(elogInfo(), "floor_data size: {}", custom_floor_data[0].size());
     // std::println(elogInfo(), "floor_data: {}", custom_floor_data[0]);
     layer3->set_tileid_for_chunk({0,0}, collisions_data[0], std::span(collisions_data).subspan(1));
+    layer3->set_tileid_for_chunk({1,0}, collisions_data_chu2[0], std::span(collisions_data_chu2).subspan(1));
     layer3->finalise(m_graphics_backend.get());
 
     std::vector<std::array<std::uint32_t, 16*16*4>> wall_tops_data;
@@ -348,6 +416,28 @@ void MyApp::setup() {
 
 
         }
+    }
+    std::vector<std::array<std::uint32_t, 16*16*4>> wall_tops_data_chu2;
+    {
+
+        for (auto const& row : wall_tops_chu2) {
+            size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
+
+            for (auto const& col : row) {
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+                tile[i] = col;
+                i++;
+            }
+            wall_tops_data_chu2.push_back(tile);
+
+
+        }
         // std::swap(collisions_data.front(), collisions_data.back());
         // std::array<std::uint32_t, 16*16*4> tile2 = collisions_data.back();
         // collisions_data.pop_back();
@@ -357,6 +447,7 @@ void MyApp::setup() {
     // std::println(elogInfo(), "floor_data size: {}", custom_floor_data[0].size());
     // std::println(elogInfo(), "floor_data: {}", custom_floor_data[0]);
     layer4->set_tileid_for_chunk({0,0}, wall_tops_data[0], std::span(wall_tops_data).subspan(1));
+    layer4->set_tileid_for_chunk({1,0}, wall_tops_data_chu2[0], std::span(wall_tops_data_chu2).subspan(1));
     layer4->finalise(m_graphics_backend.get());
 
 
