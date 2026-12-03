@@ -20,6 +20,13 @@ struct Resource {
     int ncomponents;
 };
 
+struct SBOResource {
+    std::string_view name;
+    size_t block_size;
+    uint32_t binding_set;
+    uint32_t binding;
+};
+
 struct EntryPoint {
     GLenum stage;
     std::string name;
