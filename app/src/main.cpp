@@ -37,7 +37,14 @@ class GlfwWindow : public Window {
         float deltatime() override { return m_deltaTime; }
 
         void update() override {
-            glfwPollEvents();
+            ImGuiIO& io = ImGui::GetIO(); (void)io;
+            if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
+            {
+                GLFWwindow* backup_current_context = glfwGetCurrentContext();
+                ImGui::UpdatePlatformWindows();
+                ImGui::RenderPlatformWindowsDefault();
+                glfwMakeContextCurrent(backup_current_context);
+            }
             glfwSwapBuffers(m_window);
             float currentFrame = glfwGetTime();
             m_deltaTime = currentFrame - m_lastFrame;
@@ -45,6 +52,16 @@ class GlfwWindow : public Window {
         }
 
         void begin_frame() override {
+            // Poll and handle events (inputs, window resize, etc.)
+            // You can read the io.WantCaptureMouse, io.WantCaptureKeyboard flags to tell if dear imgui wants to use your inputs.
+            // - When io.WantCaptureMouse is true, do not dispatch mouse input data to your main application, or clear/overwrite your copy of the mouse data.
+            // - When io.WantCaptureKeyboard is true, do not dispatch keyboard input data to your main application, or clear/overwrite your copy of the keyboard data.
+            // Generally you may always pass all inputs to dear imgui, and hide them from your application based on those two flags.
+            glfwPollEvents();
+            if (glfwGetWindowAttrib(m_window, GLFW_ICONIFIED) != 0)
+            {
+                ImGui_ImplGlfw_Sleep(10);
+            }
             ImGui_ImplGlfw_NewFrame();
         }
 
@@ -95,7 +112,7 @@ class GlfwWindow : public Window {
                 exit(EXIT_FAILURE);
             }
 
-            ImGui_ImplGlfw_InitForOther(m_window, true);
+            ImGui_ImplGlfw_InitForOpenGL(m_window, true);
 
             glViewport(0, 0, m_width, m_height);
         }
@@ -145,7 +162,14 @@ class GlfwWindow : public Window {
 // }
 
 int main() {
+    // Setup Dear ImGui context
+    IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO(); (void)io;
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // Enable Docking
+    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
     MyApp app;
     app.set_name("mygame");
     app.setup_window(std::make_unique<GlfwWindow>());
