@@ -238,11 +238,11 @@ void MyApp::setup() {
     std::vector<std::array<std::uint32_t, 16*16*4>> data;
 
     {
-        std::array<std::uint32_t, 16*16*4> tile{};
+
 
         for (auto const& row : tiledata) {
             size_t i = 0;
-
+            std::array<std::uint32_t, 16*16*4> tile{};
 
             for (auto const& col : row) {
                 tile[i] = col;
@@ -271,10 +271,10 @@ void MyApp::setup() {
     layer1->finalise(m_graphics_backend.get());
     std::vector<std::array<std::uint32_t, 16*16*4>> custom_floor_data;
     {
-        std::array<std::uint32_t, 16*16*4> tile{};
 
         for (auto const& row : custom_floor) {
             size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
 
             for (auto const& col : row) {
                 tile[i] = col;
@@ -297,10 +297,10 @@ void MyApp::setup() {
     layer2->finalise(m_graphics_backend.get());
     std::vector<std::array<std::uint32_t, 16*16*4>> collisions_data;
     {
-        std::array<std::uint32_t, 16*16*4> tile{};
 
         for (auto const& row : collisions) {
             size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
 
             for (auto const& col : row) {
                 tile[i] = col;
@@ -329,10 +329,10 @@ void MyApp::setup() {
 
     std::vector<std::array<std::uint32_t, 16*16*4>> wall_tops_data;
     {
-        std::array<std::uint32_t, 16*16*4> tile{};
 
         for (auto const& row : wall_tops) {
             size_t i = 0;
+            std::array<std::uint32_t, 16*16*4> tile{};
 
             for (auto const& col : row) {
                 tile[i] = col;
