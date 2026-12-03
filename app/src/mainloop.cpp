@@ -40,6 +40,7 @@
 #include <entt/tools/davey.hpp>
 #include <entt/meta/factory.hpp>
 
+#include "debug_components.h"
 
 
 ELOG_DECLARE_LOGGING_CATEGORY(lcGameApp, "game_app")
@@ -509,11 +510,15 @@ void MyApp::setup() {
         .data<&LDtkEntityComponent::colour>("colour")
     .data<&LDtkEntityComponent::uid>("uid")
     .data<&LDtkEntityComponent::instance_id>("instance_id");
+    entt::meta_factory<Label>()
+    .type("Label")
+    .data<&Label::label>("label");
 
 
 
     for (auto const& [iid, entity] : entitys) {
         entt::entity ent = registry_.create();
+        registry_.emplace<Label>(ent, Label(entity.name));
         auto& tr = registry_.emplace<Transform2d>(ent);
         tr.set_position(entity.grid_position*glm::ivec2{32});
         tr.set_scale({32,32});

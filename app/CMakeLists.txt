@@ -65,6 +65,7 @@ target_sources(game_app
       src/tilemap_parse_temp.h
       src/imgui_impl_glfw.cpp
       src/imgui_impl_glfw.h
+      src/debug_components.h
 )
 target_link_libraries(game_app PRIVATE Backward::Backward glfw engine::engine engine::e2d sprite_render_shader sprite_render_shader2 engine_graphics_opengl imgui::imgui EnTT::EnTT)
 
