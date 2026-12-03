@@ -635,6 +635,11 @@ void MyApp::update(float dt) {
         if (ImGui::Checkbox("Enable SRGB framebuffer", &srgb_fb)) {
             srgb_fb_dirty = true;
         }
+        static glm::dvec2 mouse_pos{0.0,0.0};
+        if (m_window->was_hovered_this_frame()) {
+            mouse_pos = m_window->mouse_position();
+        }
+        ImGui::InputScalarN("MousePos", ImGuiDataType_Double, (void*)glm::value_ptr(mouse_pos), 2, NULL, NULL, "%.6f", ImGuiInputTextFlags_ReadOnly);
         ImGui::End();
     }
 
