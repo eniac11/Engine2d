@@ -12,7 +12,7 @@ layout(binding=0) uniform UBO1 {
 layout(location=15) uniform sampler2DArray spriteTexture;
 
 void main() {
-    vec4 tex = GPUSprite.colour /*** texture(spriteTexture, vec3(uv, GPUSprite.tileId))*/;
+    vec4 tex = GPUSprite.colour * texture(spriteTexture, vec3(uv, GPUSprite.tileId));
     FragColour = tex;
 
 }
