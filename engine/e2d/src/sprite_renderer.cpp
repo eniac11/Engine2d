@@ -41,7 +41,7 @@ constexpr uint32_t index_data[] = {
 
 sprite_renderer::sprite_renderer(graphics::GraphicsBackend& backend)
     : m_sprite_shader(backend.load_program_from_spirv(ShaderHandle::create<sprite_shader>())),
-      m_sprite_ubo(0, &backend) {
+      m_sprite_ubo(sprite_shader::UBOsType::UBO1.binding, &backend) {
     auto vertex_buffer = backend.create_buffer();
     vertex_buffer->upload(sizeof(vertices), vertices, GL_DYNAMIC_DRAW);
     auto index_buffer = backend.create_buffer();
