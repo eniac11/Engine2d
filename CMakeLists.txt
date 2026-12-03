@@ -37,6 +37,7 @@ set(GLM_ENABLE_SIMD_SSE2 ON)
 # feature_find_package(glm 1.1.0 REQUIRED)
 feature_find_package(GTest 1.14.0 REQUIRED)
 
+add_subdirectory(vendor/glad)
 add_subdirectory(engine)
 add_subdirectory(app)
 
