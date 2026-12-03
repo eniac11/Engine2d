@@ -70,9 +70,12 @@ class GlfwWindow : public Window {
             // - When io.WantCaptureKeyboard is true, do not dispatch keyboard input data to your main application, or clear/overwrite your copy of the keyboard data.
             // Generally you may always pass all inputs to dear imgui, and hide them from your application based on those two flags.
             glfwPollEvents();
+
             double curX, curY;
             glfwGetCursorPos(m_window, &curX, &curY);
+
             m_cursor_pos = glm::dvec2(curX, curY);
+
             m_window_is_hovered_this_frame = m_window_is_hovered.load(std::memory_order::relaxed);
 
             if (glfwGetWindowAttrib(m_window, GLFW_ICONIFIED) != 0)
@@ -190,6 +193,7 @@ std::atomic_bool GlfwWindow::m_window_is_hovered;
 //         throw std::runtime_error("Failed to initialize GLEW");
 //     }
 // }
+
 
 int main() {
     // Setup Dear ImGui context

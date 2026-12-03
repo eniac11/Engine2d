@@ -70,6 +70,8 @@ void sprite_renderer::render(graphics::GraphicsBackend& backend, Sprite const& s
         glDisable(GL_DEPTH_TEST);
     }
 
+    // TODO: GPUSprites should be in a SSBO partitioned by tileset id
+    // TODO: Entt is able to mark entities as dirty thus only update SSBO GPUSprite when dirty.
     m_sprite_ubo.update(GPUSprite(sprite, transform));
     m_sprite_ubo.bind();
     BindingHandle shader_handle(m_sprite_shader);

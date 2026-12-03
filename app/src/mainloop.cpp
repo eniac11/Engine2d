@@ -686,6 +686,7 @@ void MyApp::update(float dt) {
     }
 
     m_sprite_render->update_matrices(camera);
+    // TODO: use entt group on tileset ptr to efficiently bind textures
     auto const& sprite_view = registry_.view<Transform2d, Sprite>();
     for (auto const& ent : sprite_view) {
         auto const& [transform, sprite] = sprite_view.get(ent);

@@ -21,7 +21,6 @@
 #include <memory>
 #include <engine/Camera.h>
 #include <engine/2d/Chunk.h>
-#include <engine/2d/Chunk.h>
 #include <engine/graphics/ubo.h>
 #include <engine/2d/Sprite.h>
 
