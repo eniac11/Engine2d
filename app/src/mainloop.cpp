@@ -516,6 +516,21 @@ void MyApp::setup() {
         .data<&LDtkEntityComponent::colour>("colour")
     .data<&LDtkEntityComponent::uid>("uid")
     .data<&LDtkEntityComponent::instance_id>("instance_id");
+    entt::meta_factory<glm::vec2>()
+    .type("glm::vec2")
+    .data<&glm::vec2::x>("x")
+    .data<&glm::vec2::y>("y");
+    entt::meta_factory<glm::vec3>()
+    .type("glm::vec3")
+    .data<&glm::vec3::x>("x")
+    .data<&glm::vec3::y>("y")
+    .data<&glm::vec3::z>("z");
+    entt::meta_factory<glm::vec4>()
+    .type("glm::vec4")
+    .data<&glm::vec4::x>("x")
+    .data<&glm::vec4::y>("y")
+    .data<&glm::vec4::z>("z")
+    .data<&glm::vec4::w>("w");
     entt::meta_factory<Label>()
     .type("Label")
     .data<&Label::label>("label");
