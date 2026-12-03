@@ -490,6 +490,12 @@ void MyApp::setup() {
     // assert(entitys.size() == 1);
     // assert(!buttons.empty());
     // assert(!doors.empty());
+    entt::meta_factory<Transform2d>()
+    .type("Transform2d")
+    .data<&Transform2d::set_position, &Transform2d::position>("position")
+    .data<&Transform2d::set_scale, &Transform2d::scale>("scale")
+    .data<&Transform2d::set_rotation, &Transform2d::rotation>("rotation");
+
     entt::meta_factory<Sprite>()
             .type("Sprite")
             .data<&Sprite::colour>("colour")
