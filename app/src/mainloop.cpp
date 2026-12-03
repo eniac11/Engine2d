@@ -17,6 +17,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtx/io.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <glm/gtx/vec_swizzle.hpp>
 
 #include <array>
 #include <string_view>
@@ -514,9 +515,13 @@ void MyApp::setup() {
     for (auto const& [iid, entity] : entitys) {
         entt::entity ent = registry_.create();
         auto& tr = registry_.emplace<Transform2d>(ent);
-        tr.position(entity.grid_position*glm::ivec2{16, 16});
-        tr.scale({16,16});
-        registry_.emplace<Sprite>(ent, Sprite{glm::vec4(1), 0});
+        tr.set_position(entity.grid_position*glm::ivec2{32});
+        tr.set_scale({32,32});
+        glm::ivec2 tilexy = glm::xy(entity.def->tile_rect.rect) / glm::ivec2{16, 16};
+        uint32_t tileid = 28 * tilexy.y + tilexy.x;
+        std::shared_ptr<Texture> sprite_texture =set1;
+        uint32_t tileset_uid = entity.def->tile_rect.tilesetUid;
+        registry_.emplace<Sprite>(ent, Sprite{glm::vec4(1), tileid, sprite_texture});
 
         if (entity.def->uid == 59) {
             auto const& life_it = std::ranges::find_if(entity.fields, [](auto const& field) {
