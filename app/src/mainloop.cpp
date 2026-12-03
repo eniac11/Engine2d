@@ -654,6 +654,7 @@ void MyApp::update(float dt) {
         m_renderer->end_drawing();
     }
 
+    m_sprite_render->update_matrices(camera);
     auto const& sprite_view = registry_.view<Transform2d, Sprite>();
     for (auto const& ent : sprite_view) {
         auto const& [transform, sprite] = sprite_view.get(ent);
