@@ -644,13 +644,15 @@ void MyApp::update(float dt) {
     // BindingHandle handle(texture2, 0);
 
 
-
-    m_renderer->begin_drawing(4, camera);
-    m_renderer->draw(*m_graphics_backend, *layer4);
-    m_renderer->draw(*m_graphics_backend, *layer3);
-    m_renderer->draw(*m_graphics_backend, *layer2);
-    m_renderer->draw(*m_graphics_backend, *layer1);
-    m_renderer->end_drawing();
+    {
+        BindingHandle texture_handle(texture2, 0);
+        m_renderer->begin_drawing(4, camera);
+        m_renderer->draw(*m_graphics_backend, *layer4);
+        m_renderer->draw(*m_graphics_backend, *layer3);
+        m_renderer->draw(*m_graphics_backend, *layer2);
+        m_renderer->draw(*m_graphics_backend, *layer1);
+        m_renderer->end_drawing();
+    }
 
     auto const& sprite_view = registry_.view<Transform2d, Sprite>();
     for (auto const& ent : sprite_view) {
