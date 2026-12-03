@@ -63,7 +63,7 @@ class Transform {
         return m_position;
     }
 
-    void position(pos_type const& position) {
+    void set_position(pos_type const& position) {
         this->m_position = position;
         update_matrix();
     }
@@ -72,7 +72,7 @@ class Transform {
         return m_scale;
     }
 
-    void scale(scale_type const& scale) {
+    void set_scale(scale_type const& scale) {
         this->m_scale = scale;
         update_matrix();
     }
@@ -81,7 +81,7 @@ class Transform {
         return m_rotation;
     }
 
-    void rotation(rotation_type const& rotation) {
+    void set_rotation(rotation_type const& rotation) {
         this->m_rotation = rotation;
         update_matrix();
     }
