@@ -11,7 +11,6 @@ GL_VERBATIM_HEADER = """
 #include <exception>
 #include <string>
 #include <span>
-#include <GL/glew.h>
 #include <engine/ShaderResources.h>
 
 """
@@ -210,6 +209,50 @@ def generate_entrypoint_struct(resources: list[dict]):
     resource_entry_point = generate_span_function("entry_points", "EntryPointsRes", "EntryPoint")
     return resource_struct+resource_array+resource_entry_point
 
+def generate_ubo_resource(name, block_size, binding_set, binding):
+
+    return f'static constexpr SBOResource {name}{{"{name}", {block_size}, {binding_set}, {binding}}};'
+
+def filter_deduplicate_ubos(ubos):
+    seen_name_set_pairs = set()
+    seen_names = set()
+    depdulicated_ubos = []
+
+    for ubo in ubos:
+        name = ubo["name"]
+        s = ubo["set"]
+        pair = (name, s)
+
+        if pair in seen_name_set_pairs:
+            continue
+
+        seen_name_set_pairs.add(pair)
+        new_item = ubo.copy()
+
+        if name in seen_names:
+            new_item["name"]+="_set"+str(s)
+        else:
+            seen_names.add(name)
+
+        depdulicated_ubos.append(ubo)
+    return depdulicated_ubos
+
+
+def generate_ubos_struct(ubos):
+    ubo2 = filter_deduplicate_ubos(ubos)
+    resource_count = len(ubo2)
+    resource_lines = [generate_ubo_resource(resource["name"], resource["block_size"], resource["set"], resource["binding"]) for resource in ubo2]
+    resource_def = "\n".join(resource_lines)
+
+    resource_struct = f"""static constexpr struct UBOsType {{
+    {resource_def}
+}} UBOs{{}};
+"""
+    resource_links = ", ".join(["UBOsType::" + resource["name"] for resource in ubo2])
+    resource_array = f"static constexpr std::array<SBOResource, {resource_count}> UBOsRes{{{resource_links}}};\n"
+    resource_span = generate_span_function("uniform_buffers", "UBOsRes", "SBOResource")
+    return resource_struct+resource_array+resource_span
+
 
 def generate_get_function(name: str) -> str:
     s = name[:-1]
@@ -241,7 +284,8 @@ struct {class_name} {{
     entrypoints = data.pop("entryPoints")
     # generate_entrypoint_struct(entrypoints))
     structs = generate_entrypoint_struct(entrypoints)+"\n"
-
+    if ubos is not None:
+        structs += generate_ubos_struct(ubos)+"\n"
     for key, value in data.items():
 #         instance_name = key.title()
 #         struct_name = instance_name+"Type"
