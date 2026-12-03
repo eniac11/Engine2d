@@ -1,6 +1,7 @@
 #include <engine/backends/graphics/opengl_backend.h>
 #include <format>
 #include <ktx.h>
+
 #include "OpenGLBuffer.h"
 #include "OpenGLShaderProgram.h"
 #include "OpenGLTexture.h"
@@ -71,11 +72,11 @@ namespace backend::graphics {
 
     void OpenglBackend::initialise(ENGINE_PFNGLGETPROCADDRESS* pfngetprocaddress) {
         setup_from_env();
-        if (const GLenum error = glewInit(); error != GLEW_OK) {
-            std::string const error_text((char*)glewGetErrorString(error));
-            throw ::graphics::graphics_backend_exception(
-                std::format("Failed to initialise Opengl Backend: {}", error_text));
+        int glversion = 0;
+        if ((glversion = gladLoadGL((GLADloadfunc)pfngetprocaddress)) == 0) {
+            throw ::graphics::graphics_backend_exception( "Failed to initialise Opengl Backend");
         }
+        elogCInfoEnabled(lcBackendOpengl) std::println(elogCInfo(lcBackendOpengl), "Loaded OpenGL: {}.{}", GLAD_VERSION_MAJOR(glversion), GLAD_VERSION_MINOR(glversion));
 
         ktxLoadOpenGL((PFNGLGETPROCADDRESS)pfngetprocaddress);
 
@@ -87,10 +88,10 @@ namespace backend::graphics {
         glDebugMessageCallback(debugCallback, nullptr);
 
         ImGui_ImplOpenGL3_Init(nullptr);
-        // if (m_enable_validation)
-        // {
-        //     glEnableVa
-        // }
+        if (m_enable_validation)
+        {
+            gladInstallGLDebug();
+        }
     }
 
     void OpenglBackend::deinitialise() {

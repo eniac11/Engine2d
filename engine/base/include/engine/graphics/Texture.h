@@ -1,10 +1,10 @@
 #pragma once
-#include <GL/glew.h>
 #include <cassert>
-
+#include <glad/gl.h>
 #include <filesystem>
 #include <ktx.h>
 #include <vfspp/IFile.h>
+#include <stdexcept>
 
 // #include "../RAII/texture_binding.h"
 

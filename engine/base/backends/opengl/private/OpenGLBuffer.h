@@ -1,7 +1,7 @@
 
 #pragma once
 #include <engine/graphics/Buffer.h>
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 
 class OpenGLBuffer : public Buffer {

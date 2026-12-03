@@ -5,7 +5,8 @@
 #include <engine/app.h>
 #include <engine/backends/graphics/opengl_backend.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
+#include <glad/egl.h>
 #include <GLFW/glfw3.h>
 
 #include <backward.hpp>
@@ -15,10 +16,6 @@
 #include <iostream>
 #include <memory>
 #include <stdexcept>
-
-
-
-
 
 
 #include "imgui_impl_glfw.h"
@@ -91,8 +88,6 @@ class GlfwWindow : public Window {
             }
             glfwMakeContextCurrent(m_window);
 
-            init_glew();
-
             if (!check_extensions()) {
                 glfwSetWindowShouldClose(m_window, GLFW_TRUE);
                 glfwTerminate();
@@ -105,14 +100,7 @@ class GlfwWindow : public Window {
             glViewport(0, 0, m_width, m_height);
         }
 
-    private:
-        void init_glew() {
 
-            if (const GLenum error = glewInit(); error != GLEW_OK) {
-                std::cerr << "Error: " << glewGetErrorString(error) << std::endl;
-                glfwTerminate();
-                throw std::runtime_error("Failed to initialize GLEW");
-            }
         }
         GLFWwindow* m_window;
 };

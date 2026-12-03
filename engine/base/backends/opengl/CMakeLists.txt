@@ -32,4 +32,4 @@ target_sources(engine_graphics_opengl
             src/imgui_impl_opengl3.cpp
             src/imgui_impl_opengl3_loader.h
 )
-target_link_libraries(engine_graphics_opengl PUBLIC engine::engine GLEW::GLEW OpenGL::OpenGL KTX::ktx imgui::imgui)
+target_link_libraries(engine_graphics_opengl PUBLIC engine::engine glad KTX::ktx imgui::imgui)

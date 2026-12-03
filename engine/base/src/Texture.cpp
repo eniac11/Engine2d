@@ -1,5 +1,5 @@
 #include "engine/graphics/Texture.h"
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 #include <print>
 #include <format>

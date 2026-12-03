@@ -3,7 +3,7 @@
 #include <exception>
 #include <span>
 #include <utility>
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 class unknown_location final : public std::exception {
     public:

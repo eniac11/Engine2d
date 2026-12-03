@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include <GL/glew.h>
+#include <glad/gl.h>
 #include "Buffer.h"
 #include "engine/ShaderResources.h"
 // #include "engine/RAII/VAO_binding.h"
