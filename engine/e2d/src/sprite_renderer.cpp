@@ -74,6 +74,7 @@ void sprite_renderer::render(graphics::GraphicsBackend& backend, Sprite const& s
     m_sprite_ubo.bind();
     BindingHandle shader_handle(m_sprite_shader);
     BindingHandle vao_handle(m_vao);
+    BindingHandle tex(sprite.tileset, 0);
     backend.draw_elements(graphics::PrimitiveType::TRIANGLES, 6, graphics::IndexType::UNSIGNED_INT, 0);
     m_sprite_ubo.unbind();
     if (depth_test == GL_TRUE) {

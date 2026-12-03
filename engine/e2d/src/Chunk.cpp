@@ -193,7 +193,7 @@ void TilemapRenderer::draw(graphics::GraphicsBackend& backend, TilemapLayer cons
     BindingHandle handle(layer.layer_vao);
     m_tilelayer_shader->set_uniform(tilelayer_shader::get_uniform_location("layer"), layer.mn_layer);
     Transform2d tr = layer.transform;
-    tr.scale({32.0f, 32.0f});
+    tr.set_scale({32.0f, 32.0f});
     m_tilelayer_shader->set_uniform(tilelayer_shader::get_uniform_location("model"), tr.transformation_matrix());
 
     if (layer.chunks.empty())
