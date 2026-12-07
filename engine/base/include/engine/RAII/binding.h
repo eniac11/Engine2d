@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include <rc/rc.h>
 
 template <typename T, typename... Args>
 concept Bindable = requires(T const& instance, Args&&... args) {
@@ -12,7 +13,7 @@ class BindingHandle {
     public:
         template<typename... Args>
         requires Bindable<T, Args...>
-        explicit BindingHandle(std::shared_ptr<T> handle, Args&&... args) : m_instance(std::move(handle)) {
+        explicit BindingHandle(rc::rc<T> handle, Args&&... args) : m_instance(std::move(handle)) {
             m_memo = m_instance->bind(args...);
         }
 
@@ -21,7 +22,7 @@ class BindingHandle {
     protected:
 
 
-        std::shared_ptr<T> m_instance;
+        rc::rc<T> m_instance;
         std::unique_ptr<typename T::memo_type> m_memo;
 };
 //
