@@ -67,10 +67,12 @@ void debugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsiz
 }
 
 namespace backend::graphics {
+
     OpenglBackend::~OpenglBackend() {
     }
 
     void OpenglBackend::initialise(ENGINE_PFNGLGETPROCADDRESS* pfngetprocaddress) {
+        m_rc_registry = std::make_unique<rc::registry>();
         setup_from_env();
         int glversion = 0;
         if ((glversion = gladLoadGL((GLADloadfunc)pfngetprocaddress)) == 0) {
@@ -95,6 +97,8 @@ namespace backend::graphics {
     }
 
     void OpenglBackend::deinitialise() {
+        // Shutdown the registry
+        m_rc_registry.reset(nullptr);
         ImGui_ImplOpenGL3_Shutdown();
     }
 
@@ -107,60 +111,92 @@ namespace backend::graphics {
         ImGui_ImplOpenGL3_RenderDrawData(draw_data);
     }
 
-    std::shared_ptr<Buffer> OpenglBackend::create_buffer() {
-        return OpenGLBuffer::create();
+    rc::rc<Buffer> OpenglBackend::create_buffer() {
+        GLuint id;
+        glCreateBuffers(1, &id);
+        elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating buffer: {}", id);
+        return m_rc_registry->make_rc<OpenGLBuffer>(id);
     }
 
-    std::vector<std::shared_ptr<Buffer>> OpenglBackend::create_buffer(int n) {
-        auto glbuffers = OpenGLBuffer::create(n);
-        // std::vector is not covariant there for OpenGLBuffer* is not converted to Buffer*
-        // have to create a Buffer* vector and "copy" OpenGLBuffer* to vector Buffer*
-        // this operation is covariant.
-        std::vector<std::shared_ptr<Buffer>> buffers{};
-        // Use "move" instead of "copy" to not needlessly increment the shared_ptr ref count.
-        std::ranges::move(glbuffers, std::back_inserter(buffers));
+    std::vector<rc::rc<Buffer>> OpenglBackend::create_buffer(int n) {
+        std::vector<rc::rc<Buffer>> buffers;
+        buffers.reserve(n);
+        GLuint buffer_ids[n];
+        glCreateBuffers(n, buffer_ids);
+        elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating buffers: {}",
+                                                         std::span{buffer_ids, static_cast<unsigned long>(n)});
+        for (int i = 0; i < n; i++) {
+            buffers.push_back(m_rc_registry->make_rc<OpenGLBuffer>(buffer_ids[i]));
+        }
         return buffers;
     }
 
-    std::shared_ptr<VertexArray> OpenglBackend::create_vao() {
-        return OpenGLVertexArray::create();
+    rc::rc<VertexArray> OpenglBackend::create_vao() {
+        GLuint id;
+        glCreateVertexArrays(1, &id);
+        elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating VAO: {}", id);
+        return m_rc_registry->make_rc<OpenGLVertexArray>(id);
     }
 
-    std::shared_ptr<VertexArray> OpenglBackend::create_vao(std::string name) {
+    rc::rc<VertexArray> OpenglBackend::create_vao(std::string name) {
         auto&& vao = create_vao();
         vao->set_name(name);
         return vao;
     }
 
-    std::vector<std::shared_ptr<VertexArray>> OpenglBackend::create_vao(int n) {
+    std::vector<rc::rc<VertexArray>> OpenglBackend::create_vao(int n) {
     }
 
-    std::shared_ptr<Texture> OpenglBackend::create_texture() {
+    rc::rc<Texture> OpenglBackend::create_texture() {
+        GLuint id;
+        glGenTextures(1, &id);
+        elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating Texture: {0}", id);
+        return m_rc_registry->make_rc<OpenGLTexture>(id);
     }
 
-    std::shared_ptr<Texture> OpenglBackend::create_texture_from_file(std::filesystem::path const& path) {
+    rc::rc<Texture> OpenglBackend::create_texture_from_file(std::filesystem::path const& path) {
         ktxTexture* ktx_texture = read_texture_from_file(path);
-        auto gltexture = OpenGLTexture::create();
-        gltexture->load_data(ktx_texture);
+        auto gltexture = create_texture();
+        rc::locked_rc<Texture> oglTexture = gltexture.locked();
+        if (auto handle = oglTexture.lock()) {
+            auto* itexture = handle.get();
+            if (auto* iogltexture = dynamic_cast<OpenGLTexture*>(itexture)) {
+                iogltexture->load_data(ktx_texture);
+            }
+        }
         return gltexture;
     }
 
-    std::shared_ptr<Texture> OpenglBackend::create_texture_from_file(vfspp::IFilePtr file) {
+    rc::rc<Texture> OpenglBackend::create_texture_from_file(vfspp::IFilePtr file) {
         ktxTexture* ktx_texture = read_texture_from_file(file);
-        auto gltexture = OpenGLTexture::create();
-        gltexture->load_data(ktx_texture);
+        auto gltexture = create_texture();
+        rc::locked_rc<Texture> oglTexture = gltexture.locked();
+        if (auto handle = oglTexture.lock()) {
+            auto* itexture = handle.get();
+            if (auto* iogltexture = dynamic_cast<OpenGLTexture*>(itexture)) {
+                iogltexture->load_data(ktx_texture);
+            }
+        }
         return gltexture;
     }
 
-    std::shared_ptr<Texture> OpenglBackend::
+    rc::rc<Texture> OpenglBackend::
     create_raw_texture_from_memory(const void* data, const int width, const int height, const int channels) {
-        auto gltexture = OpenGLTexture::create();
-        gltexture->load_data(data, width, height, channels);
+        auto gltexture = create_texture();
+        rc::locked_rc<Texture> oglTexture = gltexture.locked();
+        if (auto handle = oglTexture.lock()) {
+            auto* itexture = handle.get();
+            if (auto* iogltexture = dynamic_cast<OpenGLTexture*>(itexture)) {
+                iogltexture->load_data(data, width, height, channels);
+
+            }
+        }
         return gltexture;
     }
 
-    std::shared_ptr<ShaderProgram> OpenglBackend::load_program_from_spirv(ShaderHandle const handle) {
-        auto program = OpenGLShaderProgram::create();
+    rc::rc<ShaderProgram> OpenglBackend::load_program_from_spirv(ShaderHandle const handle) {
+        GLuint const id = glCreateProgram();
+        auto program = m_rc_registry->make_rc<OpenGLShaderProgram>(id);
         // std::shared_ptr<ShaderProgram> program = backend->create_program();
         // std::shared_ptr<ShaderProgram> program(p);
         // program.reset(new ShaderProgram());
@@ -203,9 +239,10 @@ namespace backend::graphics {
         return program;
     }
 
-    std::shared_ptr<ShaderProgram> OpenglBackend::load_program_from_spirv_memory(ShaderHandle handle,
-        std::vector<uint8_t> const& memory) {
-        auto program = OpenGLShaderProgram::create();
+    rc::rc<ShaderProgram> OpenglBackend::load_program_from_spirv_memory(ShaderHandle handle,
+                                                                        std::vector<uint8_t> const& memory) {
+        GLuint const id = glCreateProgram();
+        auto program = m_rc_registry->make_rc<OpenGLShaderProgram>(id);
         // std::shared_ptr<ShaderProgram> program = backend->create_program();
         // std::shared_ptr<ShaderProgram> program(p);
         // program.reset(new ShaderProgram());

@@ -9,6 +9,7 @@
 #include <engine/ShaderProgram.h>
 #include <vfspp/IFile.h>
 
+#include <rc/rc.h>
 #include <cstddef>
 
 typedef void (*ENGINE_PFNGLGETPROCADDRESS)(const char* proc);
@@ -64,20 +65,20 @@ namespace graphics {
             virtual void deinitialise() = 0;
 
             // Create Buffers
-            virtual std::shared_ptr<Buffer> create_buffer() = 0;
-            virtual std::vector<std::shared_ptr<Buffer>> create_buffer(int n) = 0;
+            virtual rc::rc<Buffer> create_buffer() = 0;
+            virtual std::vector<rc::rc<Buffer>> create_buffer(int n) = 0;
 
             // Create Vertex Array
-            virtual std::shared_ptr<VertexArray> create_vao(std::string name) =0;
-            virtual std::shared_ptr<VertexArray> create_vao() =0;
+            virtual rc::rc<VertexArray> create_vao(std::string name) =0;
+            virtual rc::rc<VertexArray> create_vao() =0;
 
-            virtual std::vector<std::shared_ptr<VertexArray>> create_vao(int n) =0;
+            virtual std::vector<rc::rc<VertexArray>> create_vao(int n) =0;
 
             // Create Textures
-            virtual std::shared_ptr<Texture> create_texture() = 0;
-            virtual std::shared_ptr<Texture> create_texture_from_file(std::filesystem::path const& path) = 0;
-            virtual std::shared_ptr<Texture> create_texture_from_file(vfspp::IFilePtr file) = 0;
-            virtual std::shared_ptr<Texture> create_raw_texture_from_memory(
+            virtual rc::rc<Texture> create_texture() = 0;
+            virtual rc::rc<Texture> create_texture_from_file(std::filesystem::path const& path) = 0;
+            virtual rc::rc<Texture> create_texture_from_file(vfspp::IFilePtr file) = 0;
+            virtual rc::rc<Texture> create_raw_texture_from_memory(
                 const void* data, const int width, const int height, const int channels) = 0;
 
             // FIXME: Rework this entire api to use a declarative model and not an imperative one.
@@ -95,8 +96,8 @@ namespace graphics {
             //     return create_shader_program();
             // };
 
-            virtual std::shared_ptr<ShaderProgram> load_program_from_spirv(ShaderHandle handle) = 0;
-            virtual std::shared_ptr<ShaderProgram> load_program_from_spirv_memory(
+            virtual rc::rc<ShaderProgram> load_program_from_spirv(ShaderHandle handle) = 0;
+            virtual rc::rc<ShaderProgram> load_program_from_spirv_memory(
                 ShaderHandle handle, std::vector<uint8_t> const& memory) = 0;
             virtual void begin_frame(float dt) = 0;
             virtual void end_frame() = 0;

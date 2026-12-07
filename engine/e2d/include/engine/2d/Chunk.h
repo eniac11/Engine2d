@@ -45,7 +45,7 @@ class TilemapLayer {
     std::string layer_name;
     Transform2d transform;
     std::vector<Chunk> chunks;
-    std::shared_ptr<VertexArray> layer_vao;
+    rc::rc<VertexArray> layer_vao;
     std::vector<std::uint32_t> tile_ids;
     int m_width;
     int m_height;
@@ -62,10 +62,10 @@ class TilemapLayer {
 };
 
 class TilemapRenderer {
-    std::shared_ptr<ShaderProgram> m_tilelayer_shader;
+    rc::rc<ShaderProgram> m_tilelayer_shader;
     std::shared_ptr<BindingHandle<ShaderProgram>> m_bound_handle;
     public:
-    explicit TilemapRenderer(std::shared_ptr<ShaderProgram> shader);
+    explicit TilemapRenderer(rc::rc<ShaderProgram> shader);
 
     static std::shared_ptr<TilemapRenderer> create(graphics::GraphicsBackend* backend);
     void begin_drawing(uint32_t layer_count, Camera const& camera);

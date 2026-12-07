@@ -12,8 +12,8 @@
 // FIXME: Remove magic number
 static auto mesh = TileSetMesher<16, 16>::generate_mesh();
 
-thread_local std::shared_ptr<Buffer> vertices_buffer = nullptr;
-thread_local std::shared_ptr<Buffer> indices_buffer  = nullptr;
+thread_local rc::rc<Buffer> vertices_buffer = nullptr;
+thread_local rc::rc<Buffer> indices_buffer  = nullptr;
 thread_local bool initialised = false;
 
 
@@ -170,7 +170,7 @@ void TilemapLayer::finalise(graphics::GraphicsBackend* backend) {
 
 }
 
-TilemapRenderer::TilemapRenderer(std::shared_ptr<ShaderProgram> shader) : m_tilelayer_shader(std::move(shader)) {
+TilemapRenderer::TilemapRenderer(rc::rc<ShaderProgram> shader) : m_tilelayer_shader(std::move(shader)) {
 }
 
 std::shared_ptr<TilemapRenderer> TilemapRenderer::create(graphics::GraphicsBackend* backend) {

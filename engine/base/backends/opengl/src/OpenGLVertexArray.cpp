@@ -7,19 +7,13 @@
 #include <cassert>
 #include <print>
 
-std::shared_ptr<OpenGLVertexArray> OpenGLVertexArray::create() {
-    GLuint id;
-    glCreateVertexArrays(1, &id);
-    elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating VAO: {}", id);
-    return std::make_shared<OpenGLVertexArray>(id, Private());
-}
 
-void OpenGLVertexArray::set_ebo(std::shared_ptr<Buffer> ebo) {
+void OpenGLVertexArray::set_ebo(rc::rc<Buffer> ebo) {
     m_ebo = BufferHandle{weak_from_this(), std::move(ebo)};
     glVertexArrayElementBuffer(m_id, m_ebo.buffer->get_id());
 }
 
-std::weak_ptr<VertexArray::BufferHandle> OpenGLVertexArray::add_vertex_data_buffer(std::shared_ptr<Buffer> buffer, const GLsizei stride, const GLuint offset) {
+std::weak_ptr<VertexArray::BufferHandle> OpenGLVertexArray::add_vertex_data_buffer(rc::rc<Buffer> buffer, const GLsizei stride, const GLuint offset) {
     auto handle = std::make_shared<VertexArray::BufferHandle>(weak_from_this(), std::move(buffer));
     m_buffers.push_back(handle);
     handle->binding_id = find_binding_index();
@@ -80,7 +74,7 @@ OpenGLVertexArray::~OpenGLVertexArray() {
 
 }
 
-OpenGLVertexArray::OpenGLVertexArray(const GLuint id, Private) : m_id(id) {
+OpenGLVertexArray::OpenGLVertexArray(const GLuint id) : m_id(id) {
 }
 
 void OpenGLVertexArray::set_name(std::string const& name) {

@@ -25,8 +25,8 @@
 #include <engine/2d/Sprite.h>
 
 class sprite_renderer {
-    std::shared_ptr<ShaderProgram> m_sprite_shader;
-    std::shared_ptr<VertexArray> m_vao;
+    rc::rc<ShaderProgram> m_sprite_shader;
+    rc::rc<VertexArray> m_vao;
     UBO<GPUSprite> m_sprite_ubo;
     public:
         explicit sprite_renderer(graphics::GraphicsBackend& backend);

@@ -6,8 +6,7 @@
 
 class OpenGLBuffer : public Buffer {
     public:
-        static std::shared_ptr<OpenGLBuffer> create();
-        static std::vector<std::shared_ptr<OpenGLBuffer>> create(int n);
+        explicit OpenGLBuffer(const GLuint id);
         ~OpenGLBuffer() override;
         void set_name(std::string const& name) override;
         void set_name(std::string_view name) override;
@@ -17,7 +16,7 @@ class OpenGLBuffer : public Buffer {
         size_t size() override;
         [[nodiscard]] uint32_t get_id() const override;
     private:
-        explicit OpenGLBuffer(const GLuint id);
+
         GLuint m_id;
         bool deleted = false;
 };

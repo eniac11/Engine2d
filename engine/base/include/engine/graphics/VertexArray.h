@@ -2,15 +2,17 @@
 #include <vector>
 #include <memory>
 #include <glad/gl.h>
+#include <rc/rc.h>
+
 #include "Buffer.h"
 #include "engine/ShaderResources.h"
 // #include "engine/RAII/VAO_binding.h"
 
-class VertexArray : public std::enable_shared_from_this<VertexArray> {
+class VertexArray : public rc::enable_rc_from_this<VertexArray> {
     public:
         struct BufferHandle {
-            std::weak_ptr<VertexArray> vao;
-            std::shared_ptr<Buffer> buffer;
+            rc::weak_rc<VertexArray> vao;
+            rc::rc<Buffer> buffer;
             int binding_id;
         };
         struct Memo {
@@ -26,9 +28,9 @@ class VertexArray : public std::enable_shared_from_this<VertexArray> {
         virtual uint32_t get_id() const = 0;
 
         // static std::shared_ptr<VertexArray> create();
-        virtual void set_ebo(std::shared_ptr<Buffer> ebo) = 0;
-        virtual std::weak_ptr<BufferHandle> add_vertex_data_buffer(std::shared_ptr<Buffer> buffer, GLsizei stride,
-                                                           GLuint offset = 0) = 0;
+        virtual void set_ebo(rc::rc<Buffer> ebo) = 0;
+        virtual std::weak_ptr<BufferHandle> add_vertex_data_buffer(rc::rc<Buffer> buffer, GLsizei stride,
+                                                                   GLuint offset = 0) = 0;
         virtual void attrib_format(GLint ncomponents, GLuint attrib_index, GLenum type, bool normalised,
                                    GLuint relative_offset = 0) =0;
     virtual void attrib_format(Resource const& resource, GLenum type,

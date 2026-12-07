@@ -80,12 +80,6 @@ std::unique_ptr<Texture::memo_type> OpenGLTexture::bind(int binding_index) const
 //     m_channels = texture->baseDepth;
 // }
 
-std::shared_ptr<OpenGLTexture> OpenGLTexture::create() {
-    GLuint id;
-    glGenTextures(1, &id);
-    elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating Texture: {0}", id);
-    return std::shared_ptr<OpenGLTexture>(new OpenGLTexture(id));
-}
 
 OpenGLTexture::~OpenGLTexture() {
     elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Destroy texture: {0}", m_id);

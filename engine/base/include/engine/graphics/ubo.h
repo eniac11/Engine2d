@@ -11,7 +11,7 @@ enum class BufferType : GLenum {
 
 template<typename T, BufferType BT>
 class StorageBuffer {
-    std::shared_ptr<Buffer> m_buffer = nullptr;
+    rc::rc<Buffer> m_buffer = nullptr;
     size_t ssize;
     int m_binding_index;
 
@@ -75,7 +75,7 @@ class StorageBuffer {
             glBindBufferBase(static_cast<GLenum>(BT), m_binding_index, 0);
         }
 
-        std::shared_ptr<Buffer> buffer() {
+        rc::rc<Buffer> buffer() {
             return m_buffer;
         }
 

@@ -3,16 +3,14 @@
 #include <engine/graphics/VertexArray.h>
 
 class OpenGLVertexArray final : public VertexArray {
-    struct Private { explicit Private() = default;};
     public:
-        OpenGLVertexArray(GLuint id, Private);
+        explicit OpenGLVertexArray(GLuint id);
         void set_name(std::string const& name) override;
 
-        static std::shared_ptr<OpenGLVertexArray> create();
         uint32_t get_id() const override { return m_id; };
-        void set_ebo(std::shared_ptr<Buffer> ebo) override;
-        std::weak_ptr<BufferHandle> add_vertex_data_buffer(std::shared_ptr<Buffer> buffer, GLsizei stride,
-            GLuint offset) override;
+        void set_ebo(rc::rc<Buffer> ebo) override;
+        std::weak_ptr<BufferHandle> add_vertex_data_buffer(rc::rc<Buffer> buffer, GLsizei stride,
+                                                           GLuint offset) override;
         void attrib_format(GLint ncomponents, GLuint index, GLenum type,
                            bool normalised, GLuint relative_offset) override;
         void attrib_divisor(std::shared_ptr<BufferHandle> handle, GLuint divisor) override;

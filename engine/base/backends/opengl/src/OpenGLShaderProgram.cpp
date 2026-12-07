@@ -129,11 +129,6 @@ std::unique_ptr<ShaderProgram::memo_type> OpenGLShaderProgram::bind() const {
     return std::make_unique<OpenGLShaderProgramMemo>(m_id);
 }
 
-std::shared_ptr<OpenGLShaderProgram> OpenGLShaderProgram::create() {
-    GLuint const id = glCreateProgram();
-    return std::shared_ptr<OpenGLShaderProgram>(new OpenGLShaderProgram(id));
-}
-
 uint32_t OpenGLShaderProgram::get_id() const {
     return m_id;
 }

@@ -4,7 +4,8 @@
 
 class OpenGLTexture final : public Texture {
     public:
-        static std::shared_ptr<OpenGLTexture> create();
+        explicit OpenGLTexture(GLuint id);
+
         // static std::shared_ptr<OpenGLTexture> create_texture_from_file(const std::filesystem::path& filepath);
         // static std::shared_ptr<OpenGLTexture> create_texture_from_memory(const void* data, int width, int height, int channels = 4);
 
@@ -23,9 +24,6 @@ class OpenGLTexture final : public Texture {
         void get_parameter(TextureParameters param, int& value) const override;
         void get_parameter(TextureParameters param, std::uint32_t& value) const override;
         void set_parameter(TextureParameters param, int value) override;
-
-    private:
-        OpenGLTexture(GLuint id);
 
     public:
         std::unique_ptr<memo_type> bind(int binding_index) const override;

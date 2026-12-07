@@ -18,12 +18,13 @@
 #include <engine/math.h>
 #include <memory>
 #include <engine/graphics/Texture.h>
+#include <rc/rc.h>
 
 
 struct Sprite {
     glm::vec4 colour;
     uint32_t tileid;
-    std::shared_ptr<Texture> tileset;
+    rc::rc<Texture> tileset;
 };
 
 struct GPUSprite {

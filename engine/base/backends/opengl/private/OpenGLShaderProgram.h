@@ -5,7 +5,7 @@
 
 class OpenGLShaderProgram final : public ShaderProgram {
     public:
-        static std::shared_ptr<OpenGLShaderProgram> create();
+        explicit OpenGLShaderProgram(GLuint const id) : m_id(id) {}
         uint32_t get_id() const override;
         void add_ubo(int shader_ubo_block_binding, std::shared_ptr<Buffer> buffer) override;
 
@@ -43,7 +43,7 @@ class OpenGLShaderProgram final : public ShaderProgram {
         void set_uniform(const Resource& resource, const GLfloat& v1, const GLfloat& v2, const GLfloat& v3) override;
 
     private:
-        OpenGLShaderProgram(GLuint const id) : m_id(id) {}
+
 
     public:
         ~OpenGLShaderProgram() override;

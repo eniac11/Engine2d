@@ -56,6 +56,11 @@ void WindowedApp::setup() {
     // ImGui::CreateContext();
 }
 
+void WindowedApp::shutdown() {
+    m_graphics_backend->deinitialise();
+
+}
+
 void WindowedApp::run() {
     this->App::run();
     while (!m_window->window_should_close()) {

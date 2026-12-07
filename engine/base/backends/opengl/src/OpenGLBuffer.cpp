@@ -2,28 +2,10 @@
 #include "opengl_logging.h"
 #include <engine/elog.h>
 
-std::shared_ptr<OpenGLBuffer> OpenGLBuffer::create() {
-    GLuint id;
-    glCreateBuffers(1, &id);
-    elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating buffer: {}", id);
-    return std::shared_ptr<OpenGLBuffer>(new OpenGLBuffer(id));
-}
 
 void OpenGLBuffer::set_name(std::string const& name) { glObjectLabel(GL_BUFFER, get_id(), -1, name.c_str()); }
 void OpenGLBuffer::set_name(std::string_view name) { glObjectLabel(GL_BUFFER, get_id(), name.size(), name.data()); }
 
-std::vector<std::shared_ptr<OpenGLBuffer>> OpenGLBuffer::create(const int n) {
-    std::vector<std::shared_ptr<OpenGLBuffer>> buffers;
-    buffers.reserve(n);
-    GLuint buffer_ids[n];
-    glCreateBuffers(n, buffer_ids);
-    elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Creating buffers: {}",
-                                                     std::span{buffer_ids, static_cast<unsigned long>(n)});
-    for (int i = 0; i < n; i++) {
-        buffers.push_back(std::shared_ptr<OpenGLBuffer>(new OpenGLBuffer(buffer_ids[i])));
-    }
-    return buffers;
-}
 
 OpenGLBuffer::~OpenGLBuffer() {
     elogCDebugEnabled(lcBackendOpengl) std::println(elogCDebug(lcBackendOpengl), "Destroying buffer: {}", m_id);
