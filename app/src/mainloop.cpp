@@ -545,7 +545,7 @@ void MyApp::setup() {
         tr.set_scale({32,32});
         glm::ivec2 tilexy = glm::xy(entity.def->tile_rect.rect) / glm::ivec2{16, 16};
         uint32_t tileid = 28 * tilexy.y + tilexy.x;
-        std::shared_ptr<Texture> sprite_texture =set1;
+        rc::rc<Texture> sprite_texture =set1;
         uint32_t tileset_uid = entity.def->tile_rect.tilesetUid;
         registry_.emplace<Sprite>(ent, Sprite{glm::vec4(1), tileid, sprite_texture});
 

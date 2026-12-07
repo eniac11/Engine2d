@@ -30,15 +30,15 @@ class MyApp : public WindowedApp {
 
     private:
         OrthographicCamera camera;
-        std::shared_ptr<ShaderProgram> program2;
-        std::shared_ptr<Texture> texture2;
-        std::shared_ptr<Texture> set1;
-        std::shared_ptr<Buffer> tileid_buffer1;
-        std::shared_ptr<Buffer> tileid_buffer2;
+        rc::rc<ShaderProgram> program2;
+        rc::rc<Texture> texture2;
+        rc::rc<Texture> set1;
+        rc::rc<Buffer> tileid_buffer1;
+        rc::rc<Buffer> tileid_buffer2;
         std::weak_ptr<VertexArray::BufferHandle> tileid_buffer1_handle;
         std::weak_ptr<VertexArray::BufferHandle> tileid_buffer2_handle;
-        std::shared_ptr<VertexArray> vao;
-        std::shared_ptr<VertexArray> vao2;
+        rc::rc<VertexArray> vao;
+        rc::rc<VertexArray> vao2;
         TilemapLayer* layer1= nullptr;
         TilemapLayer* layer2= nullptr;
         TilemapLayer* layer3= nullptr;
