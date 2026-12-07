@@ -26,6 +26,19 @@ endif()
 include(CTest)
 include(FeatureSummary)
 include(FeatureFindPackage)
+include(FetchContent)
+
+FetchContent_Declare(intrusive_rc
+        GIT_REPOSITORY https://github.com/eniac11/intrusive_rc.git
+        GIT_TAG v0.2.1
+        GIT_SHALLOW TRUE
+#        FIND_PACKAGE_ARGS intrusive_rc 0.2.1
+)
+FetchContent_MakeAvailable(intrusive_rc)
+
+export(TARGETS intrusive_rc
+        FILE ${CMAKE_CURRENT_BINARY_DIR}/intrusive_rc-targets.cmake
+)
 
 
 feature_find_package(SpirvTools COMPONENTS link)
